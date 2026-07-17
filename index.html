@@ -1,0 +1,147 @@
+<h1>🎵 ሰላም ድንግል ማርያም  መዝሙር 🎵</h1>
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ሰላም አንቀጸ ድንግል</title>
+
+<style>
+body{
+background:black;
+color:white;
+text-align:center;
+font-family:Arial;
+}
+
+h1{
+color:gold;
+}
+
+img{
+width:300px;
+border-radius:15px;
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:blue;
+color:white;
+border:none;
+border-radius:10px;
+margin:15px;
+}
+
+video{
+display:none;
+width:90%;
+max-width:400px;
+margin:auto;
+}
+
+#lyrics{
+display:none;
+margin-top:20px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>ሰላም አንቀጸ ድንግል</h1>
+
+<p>20 ግጥም ነው</p>
+
+<img src="photo.jpg">
+
+<br><br>
+
+<button onclick="showVideo()">ቪዲዮ ክፈት</button>
+
+<br>
+
+<video id="myVideo" controls width="360">
+    <source src="video.mp4" type="video/mp4">
+</video>
+
+<button onclick="likeSong()">❤️ Like</button>
+<p id="likeCount">Likes: 0</p>
+<br>
+<button onclick="shareSong()">📤 Share</button>
+<br><br>
+
+<input type="text" id="commentInput" placeholder="አስተያየት ጻፍ">
+
+<br><br>
+
+.
+.
+<div id="comments"></div>
+<button onclick="showLyrics()">ግጥም አሳይ</button>
+
+<div id="layers">
+<br>
+<img src="layers .jpg">
+</div>
+
+<script>
+
+function addComment() {
+    var input = document.getElementById("commentInput");
+    var comments = document.getElementById("comments");
+
+    if (input.value.trim() !="") {
+        comments.innerHTML += "<p>💬 " + input.value + "</p>";
+        input.value = "";
+localStorage.setItem("comments", comments.innerHTML);
+    }
+}
+window.onload = function() {
+    var saved = localStorage.getItem("comments");
+
+    if (saved) {
+        document.getElementById("comments").innerHTML = saved;
+    }
+}
+let likes = localStorage.getItem("likes") || 0;
+document.getElementById("likeCount").innerHTML = "Likes: " + likes;
+function likeSong() {
+    likes++;
+    document.getElementById("likeCount").innerHTML = "Likes: " + likes;
+    localStorage.setItem("likes", likes);
+}
+
+function shareSong() {
+    if (navigator.share) {
+        navigator.share({
+            title: "መዝሙር",
+            text: "ይህን መዝሙር ይመልከቱ",
+            url: location.href
+        }).catch(err => alert(err));
+    } else {
+        alert("ይህ WebView Share API አይደግፍም");
+    }
+}
+function showVideo() {
+    var video = document.getElementById("myVideo");
+    video.style.display = "block";
+    video.play();
+}
+
+
+function showLyrics(){
+var lyrics=document.getElementById("lyrics");
+
+if(lyrics.style.display=="block"){
+lyrics.style.display="none";
+}else{
+lyrics.style.display="block";
+}
+}
+</script>
+
+</body>
+</html>
